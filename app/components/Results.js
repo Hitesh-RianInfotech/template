@@ -1,5 +1,6 @@
 'use client';
 
+import CTAButton from './CTAButton';
 export default function CheckBoxes() {
   const boxes = [
     "Tired Of Writing DMs, Emails, Content, Landing Pages Manually?",
@@ -45,9 +46,7 @@ export default function CheckBoxes() {
         </p>
 
         {/* CTA */}
-        <button className="bg-brand hover:bg-brand/90 text-black font-bold text-base md:text-xl px-8 md:px-10 py-3 md:py-4 rounded-md transition-all shadow-md mb-3">
-          YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
-        </button>
+        <CTAButton className="font-bold text-base md:text-xl px-8 md:px-10 py-3 md:py-4 mb-3" />
         <p className="text-gray-300 text-xs sm:text-sm md:text-base">
           Claim Lifetime Access + FREE Prompt Vault
         </p>

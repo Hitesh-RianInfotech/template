@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CTAButton from "./CTAButton";
 
 export default function Hero() {
   return (
@@ -43,9 +44,7 @@ export default function Hero() {
               />
 
               {/* Button inside the image section */}
-              <button className="bg-brand hover:bg-brand/90 text-black font-semibold text-base md:text-lg px-6 md:px-8 py-3 md:py-4 rounded-md transition-all shadow-md mb-3">
-                YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
-              </button>
+              <CTAButton className="mb-3" />
 
               {/* Subtext */}
               <p className="text-gray-300 text-xs sm:text-sm">

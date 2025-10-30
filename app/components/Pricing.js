@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import CTAButton from "./CTAButton";
 
 export default function Pricing() {
   const [timeLeft, setTimeLeft] = useState({ minutes: 37, seconds: 6 });
@@ -54,9 +55,7 @@ export default function Pricing() {
         </div>
 
         {/* Button */}
-        <button className="bg-brand hover:bg-brand/90 text-black px-8 md:px-10 py-3 md:py-4 rounded-lg text-base md:text-xl font-bold transition-all shadow-lg mb-4">
-          YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
-        </button>
+        <CTAButton className="rounded-lg text-base md:text-xl shadow-lg mb-4" />
 
         {/* Footer Text */}
         <p className="text-gray-400 text-xs sm:text-sm md:text-base">

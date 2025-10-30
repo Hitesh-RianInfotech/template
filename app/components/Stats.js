@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import CTAButton from './CTAButton';
 
 export default function Stats() {
   const results = [
@@ -70,9 +71,7 @@ export default function Stats() {
 
         {/* CTA Button */}
         <div>
-          <button className="bg-brand hover:bg-brand/90 text-black font-bold text-base md:text-lg px-8 md:px-10 py-3 md:py-4 rounded-md transition-all shadow-md mb-3">
-            YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
-          </button>
+          <CTAButton className="font-bold mb-3" />
           <p className="text-gray-800 text-xs sm:text-sm md:text-base font-medium">
             Get Lifetime Access + All 4 Bonus Trainings Instantly
           </p>

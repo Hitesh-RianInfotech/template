@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import CTAButton from './CTAButton';
 
 export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
@@ -64,9 +65,7 @@ export default function FAQ() {
 
         {/* CTA Button */}
         <div className="text-center mt-10 md:mt-12">
-          <button className="bg-brand hover:bg-brand/90 text-black font-bold px-8 md:px-10 py-3 md:py-5 rounded-md text-base md:text-xl transition-all shadow-md">
-            YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
-          </button>
+          <CTAButton className="font-bold md:py-5 rounded-md text-base md:text-xl shadow-md" />
           <p className="text-gray-600 text-xs sm:text-sm md:text-base mt-2">
             Click to Download Instantly – Limited Time Offer
           </p>

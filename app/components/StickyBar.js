@@ -1,5 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
+import CTAButton from './CTAButton';
 
 export default function StickyBar() {
   const [timeLeft, setTimeLeft] = useState({ minutes: 32, seconds: 5 });
@@ -70,9 +71,12 @@ export default function StickyBar() {
         </div>
 
         {/* CTA Button */}
-        <button className="bg-linear-to-r from-brand to-brand text-white font-semibold px-4 md:px-12 py-2 md:py-4 rounded-lg text-xs sm:text-base md:text-lg transition-all hover:scale-[1.03] shadow-[0_0_10px_rgba(244,142,23,0.6)]">
+        <CTAButton
+          variant="custom"
+          className="bg-linear-to-r from-brand to-brand text-white font-semibold px-4 md:px-12 py-2 md:py-4 rounded-lg text-xs sm:text-base md:text-lg transition-all hover:scale-[1.03] shadow-[0_0_10px_rgba(244,142,23,0.6)]"
+        >
           I WANT THIS BUNDLE
-        </button>
+        </CTAButton>
       </div>
     </div>
   );
