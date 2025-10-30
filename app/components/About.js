@@ -4,28 +4,28 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section className="bg-[#0d0d0d] text-white py-16 md:py-20">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-extrabold text-center mb-16 uppercase tracking-wide">
+    <section className="bg-[#0d0d0d] text-white py-12 md:py-20">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-center mb-10 md:mb-16 uppercase tracking-wide leading-snug">
           About Your Coach
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+        <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
           {/* Left Column - Image + Name */}
           <div className="text-center">
             <Image 
               width={1000}
               height={1000}
-              src="/images/s6.png"
+              src="/images/s3.png"
               alt="Raj Gupta"
               className="rounded-lg w-full max-w-sm mx-auto shadow-lg"
             />
-            <h3 className="text-2xl md:text-3xl font-semibold mt-6">RAJ GUPTA</h3>
-            <p className="text-gray-300 mt-2 text-lg">AI Expert</p>
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold mt-4 md:mt-6">RAJ GUPTA</h3>
+            <p className="text-gray-300 mt-1 md:mt-2 text-base md:text-lg">AI Expert</p>
           </div>
 
           {/* Right Column - Content */}
-          <div className="space-y-5 text-gray-300 leading-relaxed text-base md:text-lg">
+          <div className="space-y-4 md:space-y-5 text-gray-300 leading-relaxed text-sm sm:text-base md:text-lg">
             <p className="text-brand font-semibold">
               Meet Raj Gupta – India’s Trusted Lead Generation & AI Expert.
             </p>

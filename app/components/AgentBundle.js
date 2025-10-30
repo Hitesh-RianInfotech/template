@@ -52,29 +52,29 @@ export default function AgentBundle() {
   ];
 
   return (
-    <section className="bg-black text-white py-16 md:py-20">
+    <section className="bg-black text-white py-12 md:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-5xl font-bold text-center mb-14 uppercase">
+        <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-center mb-10 md:mb-14 uppercase leading-snug">
           Inside This <span className="text-brand">AI Agent Bundle</span>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
           {categories.map((category, index) => (
             <div
               key={index}
-              className={`${category.color} text-black p-8 rounded-2xl shadow-lg hover:scale-[1.02] transition-transform`}
+              className={`${category.color} text-black p-6 md:p-8 rounded-2xl shadow-lg hover:scale-[1.02] transition-transform`}
             >
-              <h3 className="text-2xl font-bold mb-6 text-center uppercase">
+              <h3 className="text-xl sm:text-2xl font-bold mb-4 md:mb-6 text-center uppercase">
                 {category.title}
               </h3>
-              <ul className="space-y-3">
+              <ul className="space-y-2 md:space-y-3">
                 {category.agents.map((agent, i) => (
                   <li
                     key={i}
                     className="flex items-start space-x-3 hover:translate-x-2 transition-transform"
                   >
-                    <span className="text-lg font-bold">✔</span>
-                    <span className="font-medium text-base">{agent}</span>
+                    <span className="text-base sm:text-lg font-bold">✔</span>
+                    <span className="font-medium text-sm sm:text-base">{agent}</span>
                   </li>
                 ))}
               </ul>

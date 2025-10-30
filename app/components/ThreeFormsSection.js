@@ -21,18 +21,18 @@ export default function ThreeFormsSection() {
     ];
   
     return (
-      <section className="bg-white text-center py-16 md:py-20">
+      <section className="bg-white text-center py-12 md:py-20">
         {/* Heading */}
-        <h3 className="text-brand text-3xl md:text-4xl font-semibold underline underline-offset-4 mb-10">
+        <h3 className="text-brand text-2xl sm:text-3xl md:text-4xl font-semibold underline underline-offset-4 mb-8 md:mb-10 leading-snug">
           3 Form of AI agents
         </h3>
   
         {/* Image Cards */}
-        <div className="max-w-5xl mx-auto flex flex-col space-y-10">
+        <div className="max-w-5xl mx-auto flex flex-col space-y-8 md:space-y-10">
           {forms.map((form, index) => (
             <div
               key={index}
-              className="relative w-full h-56 md:h-72 lg:h-80 rounded-lg overflow-hidden shadow-lg"
+              className="relative w-full h-48 sm:h-56 md:h-72 lg:h-80 rounded-lg overflow-hidden shadow-lg"
             >
               {/* Background Image */}
               <Image width={1000} height={1000}
@@ -43,10 +43,10 @@ export default function ThreeFormsSection() {
   
               {/* Dark Overlay */}
               <div className="absolute inset-0 bg-black/50 flex flex-col items-center justify-center text-white px-4">
-                <h4 className="text-2xl md:text-3xl font-bold mb-2">
+                <h4 className="text-xl sm:text-2xl md:text-3xl font-bold mb-1 md:mb-2">
                   {form.title}
                 </h4>
-                <p className="text-sm md:text-base">{form.description}</p>
+                <p className="text-xs sm:text-sm md:text-base">{form.description}</p>
               </div>
             </div>
           ))}

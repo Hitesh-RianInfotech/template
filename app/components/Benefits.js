@@ -7,10 +7,10 @@ export default function Benefits() {
   ];
 
   return (
-    <section className="bg-[#121212] text-white py-16">
+    <section className="bg-[#121212] text-white py-12 md:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Heading */}
-        <h2 className="text-2xl md:text-4xl font-bold mb-12 leading-snug">
+        <h2 className="text-xl sm:text-2xl md:text-4xl font-bold mb-8 md:mb-12 leading-snug">
           Experience a{" "}
           <span className="text-brand">Full Business Transformation</span>{" "}
           by Installing These{" "}
@@ -19,11 +19,11 @@ export default function Benefits() {
         </h2>
 
         {/* Benefits Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8">
           {benefits.map((benefit, index) => (
             <div
               key={index}
-              className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-5 md:p-6 text-left"
+              className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-4 md:p-6 text-left"
             >
               {/* Check Icon */}
               <div className="shrink-0 flex justify-center bg-brand rounded-xl items-center w-6 h-6 text-black">
@@ -41,7 +41,7 @@ export default function Benefits() {
               </div>
 
               {/* Text */}
-              <p className="text-base md:text-lg text-gray-100">
+              <p className="text-sm sm:text-base md:text-lg text-gray-100 leading-relaxed">
                 {benefit}
               </p>
             </div>

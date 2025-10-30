@@ -11,20 +11,20 @@ export default function Stats() {
   ];
 
   return (
-    <section className="bg-white text-black py-16">
+    <section className="bg-white text-black py-12 md:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Heading */}
-        <h2 className="text-2xl md:text-4xl font-extrabold mb-12 tracking-tight">
+        <h2 className="text-xl sm:text-2xl md:text-4xl font-extrabold mb-8 md:mb-12 tracking-tight leading-snug">
           <span className="text-black">RESULTS</span>{" "}
           <span className="font-semibold text-gray-900">USERS ARE SEEING</span>
         </h2>
 
         {/* Result Boxes */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 max-w-4xl mx-auto mb-8">
           {results.slice(0, 4).map((result, index) => (
             <div
               key={index}
-              className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-4 md:p-5"
+              className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-3 md:p-5"
             >
               <div className="text-black rounded-xl bg-brand">
                 <svg
@@ -39,7 +39,7 @@ export default function Stats() {
                   />
                 </svg>
               </div>
-              <p className="text-white text-base md:text-lg font-medium">
+              <p className="text-white text-sm sm:text-base md:text-lg font-medium leading-relaxed">
                 {result}
               </p>
             </div>
@@ -48,7 +48,7 @@ export default function Stats() {
 
         {/* Center Single Result */}
         <div className="flex justify-center mb-12">
-          <div className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-4 md:p-5 max-w-2xl">
+          <div className="flex items-center space-x-3 bg-black border border-brand rounded-lg p-3 md:p-5 max-w-2xl">
             <div className="text-black rounded-xl bg-brand">
               <svg
                 className="w-6 h-6"
@@ -62,7 +62,7 @@ export default function Stats() {
                 />
               </svg>
             </div>
-            <p className="text-white text-base md:text-lg font-medium">
+            <p className="text-white text-sm sm:text-base md:text-lg font-medium leading-relaxed">
               {results[4]}
             </p>
           </div>
@@ -70,10 +70,10 @@ export default function Stats() {
 
         {/* CTA Button */}
         <div>
-          <button className="bg-brand hover:bg-brand/90 text-black font-bold text-lg px-10 py-4 rounded-md transition-all shadow-md mb-3">
+          <button className="bg-brand hover:bg-brand/90 text-black font-bold text-base md:text-lg px-8 md:px-10 py-3 md:py-4 rounded-md transition-all shadow-md mb-3">
             YES! I WANT THIS AI SYSTEM FOR JUST ₹299/-
           </button>
-          <p className="text-gray-800 text-sm md:text-base font-medium">
+          <p className="text-gray-800 text-xs sm:text-sm md:text-base font-medium">
             Get Lifetime Access + All 4 Bonus Trainings Instantly
           </p>
         </div>

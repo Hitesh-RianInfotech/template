@@ -5,26 +5,39 @@ import "keen-slider/keen-slider.min.css";
 import { useKeenSlider } from "keen-slider/react";
 import { useEffect } from "react";
 
-// Autoplay plugin for continuous rightward scroll
-function AutoPlay(slider) {
+// Smooth continuous autoplay plugin using track.to for seamless looping
+function SmoothAutoPlay(slider) {
   let rafId;
-  let last;
-  const speed = 1; // pixels per frame
+  let lastTs;
+  // Speed in slides per millisecond (tune smaller for slower movement)
+  const speed = 0.0001; 
 
-  function update(t) {
-    if (!last) last = t;
-    const dt = t - last;
-    last = t;
-    // move to the right continuously
-    slider.moveToIdx(slider.track.details.abs + dt * (speed / 16), true);
-    rafId = requestAnimationFrame(update);
+  function step(ts) {
+    if (!lastTs) lastTs = ts;
+    const dt = ts - lastTs;
+    lastTs = ts;
+    const track = slider.track;
+    // Advance position continuously; Keen handles looping with loop: true
+    track.to(track.details.position + dt * speed, true);
+    rafId = requestAnimationFrame(step);
   }
 
-  slider.on("created", () => {
-    rafId = requestAnimationFrame(update);
-  });
-  slider.on("destroyed", () => {
-    cancelAnimationFrame(rafId);
+  function start() {
+    if (!rafId) rafId = requestAnimationFrame(step);
+  }
+  function stop() {
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = undefined;
+    }
+  }
+
+  slider.on("created", start);
+  slider.on("destroyed", stop);
+  slider.on("dragStarted", stop);
+  slider.on("dragEnded", () => {
+    lastTs = undefined;
+    start();
   });
 }
 
@@ -43,7 +56,7 @@ export default function TestimonialsCarousel() {
     {
       loop: true,
       renderMode: "performance",
-      drag: false,
+      drag: true,
       slides: { perView: 1.2, spacing: 16 },
       breakpoints: {
         "(min-width: 640px)": { slides: { perView: 2, spacing: 20 } },
@@ -51,23 +64,23 @@ export default function TestimonialsCarousel() {
         "(min-width: 1024px)": { slides: { perView: 3, spacing: 24 } },
       },
     },
-    [AutoPlay]
+    [SmoothAutoPlay]
   );
 
   useEffect(() => {}, []);
 
   return (
-    <section className="bg-black text-white py-16 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 text-center mb-10">
-        <h2 className="text-3xl md:text-4xl font-bold uppercase tracking-tight">
+    <section className="bg-black text-white py-12 md:py-16 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 text-center mb-8 md:mb-10">
+        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold uppercase tracking-tight leading-snug">
           HAVE A LOOK AT WHAT MY STUDENTS HAVE TO SAY ABOUT ME
         </h2>
       </div>
 
-      <div ref={sliderRef} className="keen-slider px-4 md:px-8">
+      <div ref={sliderRef} className="keen-slider px-2 sm:px-4 md:px-8">
         {testimonials.map((src, index) => (
           <div key={index} className="keen-slider__slide">
-            <div className="rounded-xl overflow-hidden w-[280px] sm:w-[320px] md:w-[360px] lg:w-[400px] mx-auto">
+            <div className="rounded-xl overflow-hidden w-[240px] sm:w-[300px] md:w-[360px] lg:w-[400px] mx-auto">
               <Image
                 width={1200}
                 height={800}
